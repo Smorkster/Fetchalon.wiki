@@ -41,9 +41,22 @@ These are used by the main script for tools
   * **Synopsis** - `[String]` A short description of the function. This is displayed in the Output-view for functions, as tooltip for the textblock for functionname.
 
 # Parameters available for functions only
-  * **InputData** - `[String]` A variable that is to be used in the function. This can be listed multiple times in the following format: `.InputData VariableName Variabled description`
-	  * This list will be sent to the function as a hashtable, so that the variablesnames can be used as listed, i.e.
-	  * $InputData.VariableName
+  * **InputData** - An input variable that is to be used in the function. The input will be available as a textbox when starting the function
+    * To specify input, use this format `.InputData VariableName, True, Variable description`, where:
+      * VariableName - Name of the input.
+      * True - Specifies that the input is mandatory, any other value makes the input optional.
+      * Variable description - A description for the purpose of the input, this will also be displayed when starting the function.
+  * **InputDataList** - A list of available options as input. The list will be displayed in a combobox when starting the function.
+    * To specify an optionlist, use this format `.InputDataList VariableName, True, Variable desciption, DefaultValue, Optionslist` where:
+      * VariableName - Name of the input.
+      * True - Specifies that the input is mandatory, any other value makes the input optional.
+      * Variable description - A description for the purpose of the input, this will also be displayed when starting the function.
+      * DefaultValue - If a default value is to be used. For this to work, the value must be present in the optionslist and spelled correctly
+      * Optionslist - A list of options to be used. All values will be treated as strings, and the entered value will be sent as a string to the function.
+  * **InputDataBool** - Input specified as a boolean. The input will be available as a checkbox when starting the function.
+    * To specify an optionlist, use this format `.InputDataBool VariableName, Variable desciption` where:
+      * VariableName - Name of the input.
+      * Variable description - A description for the purpose of the input, this will also be displayed when starting the function.
   * **NoRunspace** - `[None]` Used to signal that the function should not be run in a separate runspace. Can be useful if data is not properly sent to runspaces
   * **OutputType** - `[String]` How is the outputdata formated. If none or other than available is set, `[String]` will be used as default,
 	  * If OutputType is set as List, the list can contain PsCustomObjects like belove and a list of hyperlinks will be created: `[pscustomobject]@{ Address = $UrlToNavigateTo; Text = $TextToDisplayForTheLink ; Type = "Hyperlink" }`
@@ -62,5 +75,5 @@ These are used by the main script for tools
 
 # Parameters available for tools only
   * **ObjectOperations** - `[String]` What type of objectclass is the function/tool targeting.
-    * If this is used, the menuitem for the tool will be inserted in the corresponding functions-menu. If SearchedItem is loaded, it will be copied to the `DataContext` of the tools main Page object when the tool is opened or made visible.
-    * If this is not set, the menuitem for the tool will be inserted in the general "Tools"-menu.
+    * If this is used, the menuitem for the tool will be inserted in the corresponding functions-menu. If SearchedItem is loaded, and it has the same objectclass as specified in ObjectOperations, it will be copied to the `DataContext` of the tools main Page object when the tool is opened, or when made visible.
+    * If this is not set, the menuitem for the tool will be placed in the general "Tools"-menu.
