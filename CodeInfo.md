@@ -47,7 +47,7 @@ These are used by the main script for tools
       * True - Specifies that the input is mandatory, any other value makes the input optional.
       * Variable description - A description for the purpose of the input, this will also be displayed when starting the function.
   * **InputDataList** - A list of available options as input. The list will be displayed in a combobox when starting the function.
-    * To specify an optionlist, use this format `.InputDataList VariableName, True, Variable desciption, DefaultValue, Optionslist` where:
+    * To specify an optionlist, use this format `.InputDataList VariableName | True | Variable desciption | DefaultValue | Optionslist` where:
       * VariableName - Name of the input.
       * True - Specifies that the input is mandatory, any other value makes the input optional.
       * Variable description - A description for the purpose of the input, this will also be displayed when starting the function.
@@ -57,7 +57,9 @@ These are used by the main script for tools
     * To specify an optionlist, use this format `.InputDataBool VariableName, Variable desciption` where:
       * VariableName - Name of the input.
       * Variable description - A description for the purpose of the input, this will also be displayed when starting the function.
-  * **NoRunspace** - `[None]` Used to signal that the function should not be run in a separate runspace. Can be useful if data is not properly sent to runspaces
+  * **NoRunspace** - `[None]` Used to signal that the function should not be run in a separate runspace. Can be useful if data is not properly sent to runspaces.
+  * **Note** - `[String]` Used to place temporary information about running the function. The note can be used for information and warning. If it is a warning, the message must be acknowledged before input can be entered and/or the function can be run.
+    * To specify a Note, use this format: `.Note <Info|Warning> | Note text`
   * **OutputType** - `[String]` How is the outputdata formated. If none or other than available is set, `[String]` will be used as default,
 	  * If OutputType is set as List, the list can contain PsCustomObjects like belove and a list of hyperlinks will be created: `[pscustomobject]@{ Address = $UrlToNavigateTo; Text = $TextToDisplayForTheLink ; Type = "Hyperlink" }`
 	  * Available types:
