@@ -28,6 +28,7 @@ These are used by the main script for tools
   * **Author** - `[String]` AD-name of author of tool/function
   * **Depends** - [Reserved for future use]
   * **Description** - `[String]` Description of function/tool. This is used for the tooltip of the menuitem
+  * **InvalidateDateTime** - `[DateTime String]` A datetime string, defining when the tool/function ends being valid. Before this date and time, there will be no menuitem to run it. If the string can not be parsed, this parameter will be ignored.
   * **MenuItem** - `[String]` A short string that is used as the text for the menuitem to describe the function/tool.
     * If this is not set, the text in Synopsis will be used.
     * If Synopsis is not set, the name of the function/tool will be used.
@@ -39,6 +40,7 @@ These are used by the main script for tools
       * Prod
   * **SubMenu** `[String]` Name of the designated submenu the menuitem for functions/tools to be placed
   * **Synopsis** - `[String]` A short description of the function. This is displayed in the Output-view for functions, as tooltip for the textblock for functionname.
+  * **ValidStartDateTime** - `[DateTime String]` A datetime string, defining when the tool/function starts being valid. Before this date and time, there will be no menuitem to run it. If the string can not be parsed, this parameter will be ignored.
 
 # Parameters available for functions only
   * **InputData** - An input variable that is to be used in the function. The input will be available as a textbox when starting the function
