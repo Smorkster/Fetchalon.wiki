@@ -73,3 +73,23 @@ I.e.
 ```
 PNLComputerOtherSharedAccount
 ```
+
+If a propertyname is localized, the actual name will be displayed in the tooltip for the infoicon next to the property
+
+## Property description
+
+For properties that needs an explanation about what they are, what they are used for or maybe its content, a description can be used in the localization file for the corresponding objectclass prophandler localization file.
+
+Say that the AD-property ``MemberOf`` for a user needs an explanation, a localization variable is placed inside the ``UserPropHandlers.psd1`` file.
+
+The variable naming is similar to name localization, but with ``PD`` as prefix:
+
+```
+PD<ObjectType><DataSource><PropertyName>
+```
+
+I.e.
+
+```
+PDUserADMemberOf
+```
