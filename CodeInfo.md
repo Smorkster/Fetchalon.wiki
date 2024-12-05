@@ -3,7 +3,7 @@ CodeInfo is a section of parameters to describe the function or tool. It is form
 # Mandatory parameters
 The "**State**" parameter must be listed in the section, otherwise no menuitem will be created, and the function or tool can not be launched.
 
-For functions, the CodeInfo _**must**_ be inside the '{}' brackets and before any code in functions.
+For functions, the CodeInfo _**must**_ be inside the '{}' brackets and before any code.
 
 For tools the CodeInfo _**must**_ be at the start of the file.
 
@@ -11,9 +11,9 @@ For tools the CodeInfo _**must**_ be at the start of the file.
 
 ### Parameters that can not be set in CodeInfo text
 These parameters will be taken from functionname, filename
-  * **Name** - Name of the function/tool. This will be the name of functions, or the name of the file for the tools psm1-file
+  * **Name** - Name of the function/tool. This will be the name of functions, or the basename of the file/-s for the tool
 
-### Reserved for internal use
+#### Reserved for internal use
 These are used by the main script for tools
   * **BaseDir** - Basedirectory of script file
   * **Localization** - File for localization for script
@@ -56,8 +56,9 @@ These are used by the main script for tools
       * DefaultValue - If a default value is to be used. For this to work, the value must be present in the optionslist and spelled correctly
       * Optionslist - A list of options to be used. All values will be treated as strings, and the entered value will be sent as a string to the function.
   * **InputDataBool** - Input specified as a boolean. The input will be available as a checkbox when starting the function.
-    * To specify an optionlist, use this format `.InputDataBool VariableName, Variable desciption` where:
+    * To specify an bool variable, use this format `.InputDataBool VariableName, Variable desciption` where:
       * VariableName - Name of the input.
+      * True - Specifies that the input is mandatory, any other value makes the input optional.
       * Variable description - A description for the purpose of the input, this will also be displayed when starting the function.
   * **NoRunspace** - `[None]` Used to signal that the function should not be run in a separate runspace. Can be useful if data is not properly sent to runspaces.
   * **Note** - `[String]` Used to place temporary information about running the function. The note can be used for information and warning. If it is a warning, the message must be acknowledged before input can be entered and/or the function can be run.
